@@ -1,6 +1,6 @@
 # 6PM storefront tests with Selenium
 
-[![CI](https://github.com/sammostafijurr/selenium_webTesing_6PM_java/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sammostafijurr/selenium_webTesing_6PM_java/actions/workflows/ci.yml)
+[![CI](https://github.com/sammostafijurr/selenium_webTesting_6PM_java/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sammostafijurr/selenium_webTesting_6PM_java/actions/workflows/ci.yml)
 
 GitHub Actions runs `mvn -Dtest=SearchFormTest test` on pushes and pull requests. The test uses the existing SearchPage in headless Chrome to submit a query containing spaces and an ampersand. It uses a local HTML form, so it does not check the live store or sign in to any account.
 
