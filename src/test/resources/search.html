@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local storefront search fixture</title>
+<form id="searchForm">
+  <label>Product <input id="searchAll" name="q" required></label>
+  <button type="submit">Search</button>
+</form>
+<output id="result"></output>
+<script>
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  document.querySelector('output').textContent = new FormData(event.target).get('q');
+};
+</script>
