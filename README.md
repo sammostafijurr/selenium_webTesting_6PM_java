@@ -1,30 +1,29 @@
-# 6PM E-commerce UI Test Automation
+# 6PM storefront tests with Selenium
 
-A Java and Selenium WebDriver project that automates browser interactions for the 6PM storefront. I used TestNG to organize the scenarios and a Page Object Model (POM) structure to keep page actions separate from test code.
+I used the 6PM storefront to practise organising a Java browser suite. The [TestNG suite](testngg.xml) lists the scenarios. Each test calls page objects so that a change to a button or menu can be handled in one place.
 
-## What I automated
+## What the scripts do
 
-- **Product search:** Enter a search term, submit it, and return to the homepage.
-- **Account workflows:** Exercise the account registration form, My Account sign-in, and the Amazon sign-in and sign-out flow.
-- **Storefront navigation:** Open product categories, clearance, brands, gift cards, and homepage promotions.
-- **Footer navigation:** Exercise customer service, shipping, returns, FAQs, site map, coupons, and social media links.
+- Enter a product search, submit it and return to the home page.
+- Open categories, clearance pages, brands, gift cards and promotions.
+- Follow footer links for shipping, returns, FAQs and customer support.
+- Walk through registration, account sign-in and the Amazon sign-in and sign-out screens.
 
-## Tech stack
+## How to read a run
 
-Java 11 · Selenium WebDriver · TestNG · Maven · WebDriverManager · Chrome · Allure TestNG
+Most scripts exercise browser actions. A run can finish without proving the result was correct. For example, submitting a search shows that the form accepted the input. To verify the search itself, I’d also compare the displayed query and product list with the expected results.
 
-## Project structure
+## Project layout
 
-- `src/main/java/Base/`: Shared Chrome setup and teardown.
-- `src/main/java/Model/`: Centralized locators, browser helpers, and wait utilities.
-- `src/main/java/Module/`: Page objects and reusable browser actions.
-- `src/main/java/Tests/`: TestNG scenarios grouped by feature.
-- `testngg.xml`: TestNG suite configuration.
+| Directory | Responsibility |
+| --- | --- |
+| [Tests](src/main/java/Tests) | TestNG scenarios grouped by feature |
+| [Module](src/main/java/Module) | Page objects and reusable actions |
+| [Model](src/main/java/Model) | Locators, browser helpers and waits |
+| [Base](src/main/java/Base) | Chrome setup and teardown |
 
-## Running the suite
+## Local setup
 
-Import the project into a Maven-compatible Java IDE, select JDK 11, and install Chrome. The suite entry point is `testngg.xml`, which can be opened as a TestNG run configuration. Before running account flows, move credentials out of the source and use authorized test accounts in an approved test environment.
+Open the Maven project in a Java IDE with JDK 11 and Chrome installed. The project uses Selenium WebDriver, WebDriverManager, TestNG and Allure TestNG. Select `testngg.xml` as the TestNG suite.
 
-## Current scope
-
-The scenarios primarily exercise UI interactions and navigation. They do not consistently assert expected outcomes, so a completed run should not be read as proof that registration or sign-in succeeded.
+Review the selected tests before running them. Keep account flows disabled until credentials have been removed from source and you have an approved environment and authorised test accounts.
