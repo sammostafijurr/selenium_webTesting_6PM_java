@@ -13,6 +13,8 @@ public class SignInTest extends BaseTests {
 
     @Test(priority = 1)
     public void CreateAccount() {
+        String registrationEmail = TestCredentials.require("SIXPM_REGISTER_EMAIL");
+        String registrationPassword = TestCredentials.require("SIXPM_REGISTER_PASSWORD");
         {
             SignInPart SignPage = new SignInPart(driver);
             Timout.timeout();
@@ -26,11 +28,11 @@ public class SignInTest extends BaseTests {
                 Timout.timeout();
                 SignPage.CustomerName("Rony Ahmedd");
                 Timout.timeout();
-                SignPage.CustomerEmail("ronycse4th@gmail.com");
+                SignPage.CustomerEmail(registrationEmail);
                 Timout.timeout();
-                SignPage.customerPass("6AMautomation");
+                SignPage.customerPass(registrationPassword);
                 Timout.timeout();
-                SignPage.RepassWword("6AMautomation");
+                SignPage.RepassWword(registrationPassword);
                 Timout.timeout();
                 SignPage.Done();
                 System.out.println(commonMethods.getTitle());
@@ -43,6 +45,8 @@ public class SignInTest extends BaseTests {
 
     @Test(priority = 2)
     public void LoginWithAmazon() {
+        String amazonEmail = TestCredentials.require("SIXPM_AMAZON_EMAIL");
+        String amazonPassword = TestCredentials.require("SIXPM_AMAZON_PASSWORD");
         {
             SignInPart SignPage = new SignInPart(driver);
             Timout.timeout();
@@ -51,8 +55,8 @@ public class SignInTest extends BaseTests {
 
                 SignPage.Amazon();
                 Timout.timeout();
-                SignPage.AmaEmail("sammostafijurr@gmail.com");
-                SignPage.AmaPass("6AMautomation");
+                SignPage.AmaEmail(amazonEmail);
+                SignPage.AmaPass(amazonPassword);
                 SignPage.AmaSign();
                 SignPage.clickOnHover();
                 SignPage.LogOut();
@@ -65,26 +69,3 @@ public class SignInTest extends BaseTests {
 
     }
 }
-   // @Test(priority = 3)
-    //public void myAccount(){
-      //  MyAccountPage myAccountPage = new MyAccountPage(driver);
-       // SignInPage SignPage = new SignInPage(driver);
-
-        //Timout.timeout();
-        //try {
-          //  myAccountPage.clickOnHover();
-            //Timout.timeout();
-            //myAccountPage.ClickMyAccount();
-            //SignPage.Email("sammostafijurr@gmail.com");
-            //Timout.timeout();
-            //SignPage.Password("6PMautomation");
-            //Timout.timeout();
-            //SignPage.Sign();
-            //Timout.timeslow();
-
-        //}catch (Exception e) {
-          //  CommonMethods commonMethods = new CommonMethods(driver);
-         //   commonMethods.back();
-        //}
-    //}
-//}

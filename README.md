@@ -26,4 +26,14 @@ Most scripts exercise browser actions. A run can finish without proving the resu
 
 Open the Maven project in a Java IDE with JDK 11 and Chrome installed. The project uses Selenium WebDriver, WebDriverManager, TestNG and Allure TestNG. Select `testngg.xml` as the TestNG suite.
 
-Review the selected tests before running them. Keep account flows disabled until credentials have been removed from source and you have an approved environment and authorised test accounts.
+### Account tests
+
+These tests read credentials from the environment and skip the scenario if either value is missing. Leave the variables unset for a run without account actions.
+
+| Scenario | Email variable | Password variable |
+| --- | --- | --- |
+| My Account | `SIXPM_ACCOUNT_EMAIL` | `SIXPM_ACCOUNT_PASSWORD` |
+| Registration | `SIXPM_REGISTER_EMAIL` | `SIXPM_REGISTER_PASSWORD` |
+| Amazon sign-in | `SIXPM_AMAZON_EMAIL` | `SIXPM_AMAZON_PASSWORD` |
+
+Use dedicated test accounts only in an approved environment. Registration can create a real account. Set the variables privately in your local run configuration or CI secret store. Keep saved browser sessions, reports and build output out of version control.

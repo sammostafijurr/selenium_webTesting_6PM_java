@@ -13,6 +13,8 @@ public class MyAccountTest extends BaseTests {
 
     @Test
     public void myAccount() {
+        String accountEmail = TestCredentials.require("SIXPM_ACCOUNT_EMAIL");
+        String accountPassword = TestCredentials.require("SIXPM_ACCOUNT_PASSWORD");
         MyAccountPage myAccountPage = new MyAccountPage(driver);
         SignInPart SignPage = new SignInPart(driver);
 
@@ -21,9 +23,9 @@ public class MyAccountTest extends BaseTests {
             myAccountPage.clickOnHover();
             Timout.timeout();
             myAccountPage.ClickMyAccount();
-            SignPage.Email("sammostafijurr@gmail.com");
+            SignPage.Email(accountEmail);
             Timout.timeout();
-            SignPage.Password("6PMautomation");
+            SignPage.Password(accountPassword);
             Timout.timeout();
             SignPage.Sign();
             Timout.timeslow();
@@ -36,5 +38,3 @@ public class MyAccountTest extends BaseTests {
 
 
 }
-
-
